@@ -4,6 +4,7 @@ const userActivitySchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
+    set: (value) => (mongoose.isValidObjectId(value) ? value : undefined),
   },
   userName: {
     type: String,
